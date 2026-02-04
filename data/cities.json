@@ -1,0 +1,19 @@
+{
+  "cities": [
+    { "id": "bangalore", "name": "Bangalore", "state": "Karnataka" },
+    { "id": "hyderabad", "name": "Hyderabad", "state": "Telangana" },
+    { "id": "chennai", "name": "Chennai", "state": "Tamil Nadu" },
+    { "id": "mumbai", "name": "Mumbai", "state": "Maharashtra" },
+    { "id": "pune", "name": "Pune", "state": "Maharashtra" },
+    { "id": "delhi", "name": "Delhi", "state": "Delhi" },
+    { "id": "jaipur", "name": "Jaipur", "state": "Rajasthan" },
+    { "id": "ahmedabad", "name": "Ahmedabad", "state": "Gujarat" },
+    { "id": "surat", "name": "Surat", "state": "Gujarat" },
+    { "id": "goa", "name": "Goa", "state": "Goa" },
+    { "id": "kochi", "name": "Kochi", "state": "Kerala" },
+    { "id": "coimbatore", "name": "Coimbatore", "state": "Tamil Nadu" },
+    { "id": "vijayawada", "name": "Vijayawada", "state": "Andhra Pradesh" },
+    { "id": "mysore", "name": "Mysore", "state": "Karnataka" },
+    { "id": "mangalore", "name": "Mangalore", "state": "Karnataka" }
+  ]
+}

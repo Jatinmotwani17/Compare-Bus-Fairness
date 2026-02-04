@@ -1,0 +1,159 @@
+{
+  "routes": [
+    {
+      "id": "bangalore-hyderabad",
+      "from": "bangalore",
+      "to": "hyderabad",
+      "fromName": "Bangalore",
+      "toName": "Hyderabad",
+      "lastUpdated": "2025-01-31T10:00:00Z",
+      "platforms": [
+        {
+          "name": "RedBus",
+          "currentPrice": 850,
+          "normalPriceMin": 600,
+          "normalPriceMax": 750,
+          "urlTemplate": "https://www.redbus.in/bus-tickets/bangalore-to-hyderabad"
+        },
+        {
+          "name": "AbhiBus",
+          "currentPrice": 900,
+          "normalPriceMin": 650,
+          "normalPriceMax": 800,
+          "urlTemplate": "https://www.abhibus.com/bus-ticket-booking/bangalore-to-hyderabad"
+        },
+        {
+          "name": "IntrCity",
+          "currentPrice": 820,
+          "normalPriceMin": 620,
+          "normalPriceMax": 770,
+          "urlTemplate": "https://www.intrcitysmart.com"
+        }
+      ]
+    },
+    {
+      "id": "bangalore-chennai",
+      "from": "bangalore",
+      "to": "chennai",
+      "fromName": "Bangalore",
+      "toName": "Chennai",
+      "lastUpdated": "2025-01-31T10:00:00Z",
+      "platforms": [
+        {
+          "name": "RedBus",
+          "currentPrice": 650,
+          "normalPriceMin": 450,
+          "normalPriceMax": 600,
+          "urlTemplate": "https://www.redbus.in/bus-tickets/bangalore-to-chennai"
+        },
+        {
+          "name": "AbhiBus",
+          "currentPrice": 700,
+          "normalPriceMin": 480,
+          "normalPriceMax": 620,
+          "urlTemplate": "https://www.abhibus.com/bus-ticket-booking/bangalore-to-chennai"
+        },
+        {
+          "name": "IntrCity",
+          "currentPrice": 680,
+          "normalPriceMin": 470,
+          "normalPriceMax": 610,
+          "urlTemplate": "https://www.intrcitysmart.com"
+        }
+      ]
+    },
+    {
+      "id": "bangalore-mysore",
+      "from": "bangalore",
+      "to": "mysore",
+      "fromName": "Bangalore",
+      "toName": "Mysore",
+      "lastUpdated": "2025-01-31T10:00:00Z",
+      "platforms": [
+        {
+          "name": "RedBus",
+          "currentPrice": 400,
+          "normalPriceMin": 250,
+          "normalPriceMax": 350,
+          "urlTemplate": "https://www.redbus.in/bus-tickets/bangalore-to-mysore"
+        },
+        {
+          "name": "AbhiBus",
+          "currentPrice": 420,
+          "normalPriceMin": 270,
+          "normalPriceMax": 360,
+          "urlTemplate": "https://www.abhibus.com/bus-ticket-booking/bangalore-to-mysore"
+        },
+        {
+          "name": "IntrCity",
+          "currentPrice": 390,
+          "normalPriceMin": 260,
+          "normalPriceMax": 340,
+          "urlTemplate": "https://www.intrcitysmart.com"
+        }
+      ]
+    },
+    {
+      "id": "mumbai-pune",
+      "from": "mumbai",
+      "to": "pune",
+      "fromName": "Mumbai",
+      "toName": "Pune",
+      "lastUpdated": "2025-01-31T10:00:00Z",
+      "platforms": [
+        {
+          "name": "RedBus",
+          "currentPrice": 550,
+          "normalPriceMin": 350,
+          "normalPriceMax": 450,
+          "urlTemplate": "https://www.redbus.in/bus-tickets/mumbai-to-pune"
+        },
+        {
+          "name": "AbhiBus",
+          "currentPrice": 580,
+          "normalPriceMin": 370,
+          "normalPriceMax": 470,
+          "urlTemplate": "https://www.abhibus.com/bus-ticket-booking/mumbai-to-pune"
+        },
+        {
+          "name": "IntrCity",
+          "currentPrice": 520,
+          "normalPriceMin": 360,
+          "normalPriceMax": 460,
+          "urlTemplate": "https://www.intrcitysmart.com"
+        }
+      ]
+    },
+    {
+      "id": "delhi-jaipur",
+      "from": "delhi",
+      "to": "jaipur",
+      "fromName": "Delhi",
+      "toName": "Jaipur",
+      "lastUpdated": "2025-01-31T10:00:00Z",
+      "platforms": [
+        {
+          "name": "RedBus",
+          "currentPrice": 700,
+          "normalPriceMin": 450,
+          "normalPriceMax": 600,
+          "urlTemplate": "https://www.redbus.in/bus-tickets/delhi-to-jaipur"
+        },
+        {
+          "name": "AbhiBus",
+          "currentPrice": 750,
+          "normalPriceMin": 480,
+          "normalPriceMax": 620,
+          "urlTemplate": "https://www.abhibus.com/bus-ticket-booking/delhi-to-jaipur"
+        },
+        {
+          "name": "IntrCity",
+          "currentPrice": 680,
+          "normalPriceMin": 470,
+          "normalPriceMax": 610,
+          "urlTemplate": "https://www.intrcitysmart.com"
+        }
+      ]
+    }
+  ]
+}
