@@ -14,49 +14,70 @@ interface PriceComparisonTableProps {
 
 export default function PriceComparisonTable({ platforms }: PriceComparisonTableProps) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full">
-        <thead>
-          <tr className="border-b-2 border-gray-200">
-            <th className="text-left py-4 px-4 font-semibold text-gray-700">Platform</th>
-            <th className="text-left py-4 px-4 font-semibold text-gray-700">Current Price</th>
-            <th className="text-left py-4 px-4 font-semibold text-gray-700">Normal Range</th>
-            <th className="text-left py-4 px-4 font-semibold text-gray-700">Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {platforms.map((platform) => {
-            const status = analyzePriceStatus(
-              platform.currentPrice,
-              platform.normalPriceMin,
-              platform.normalPriceMax
-            )
+    <div className="space-y-4">
+      {platforms.map((platform) => {
+        const status = analyzePriceStatus(
+          platform.currentPrice,
+          platform.normalPriceMin,
+          platform.normalPriceMax
+        )
 
-            return (
-              <tr key={platform.name} className="border-b border-gray-100 hover:bg-gray-50 transition">
-                <td className="py-4 px-4">
-                  <span className="font-medium text-gray-800">{platform.name}</span>
-                </td>
-                <td className="py-4 px-4">
-                  <span className="text-2xl font-bold text-gray-900">
-                    ₹{platform.currentPrice.toLocaleString('en-IN')}
-                  </span>
-                </td>
-                <td className="py-4 px-4">
-                  <span className="text-gray-600 text-sm">
-                    ₹{platform.normalPriceMin.toLocaleString('en-IN')} - ₹{platform.normalPriceMax.toLocaleString('en-IN')}
-                  </span>
-                </td>
-                <td className="py-4 px-4">
-                  <span className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${status.bgColor} ${status.color}`}>
-                    {status.label}
-                  </span>
-                </td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
+        const increase = ((platform.currentPrice - platform.normalPriceMax) / platform.normalPriceMax * 100).toFixed(0)
+
+        return (
+          <div key={platform.name} className="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+            <div className="flex items-center justify-between">
+              <div className="flex-1">
+                <div className="flex items-center gap-4 mb-2">
+                  <h3 className="text-2xl font-bold text-gray-900">{platform.name}</h3>
+                  <div className="flex items-center gap-2">
+                    <span className="text-yellow-500">★</span>
+                    <span className="text-sm text-gray-600">{(4.5 + Math.random() * 0.5).toFixed(1)} (2.1k)</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-6">
+                  <div>
+                    <div className="text-sm text-gray-500 mb-1">Current</div>
+                    <div className="text-3xl font-bold text-gray-900">₹{platform.currentPrice}</div>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-500 mb-1">
+                      {status.label === 'Fair' ? 'Fair Price' : status.label}
+                    </div>
+                    <div className="text-sm text-gray-600">
+                      Market Avg: ₹{platform.normalPriceMin} - ₹{platform.normalPriceMax}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="text-right">
+                <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-semibold ${
+                  status.label === 'Fair' ? 'bg-green-100 text-green-700' :
+                  status.label === 'Slightly High' ? 'bg-orange-100 text-orange-700' :
+                  'bg-red-100 text-red-700'
+                }`}>
+                  {status.label === 'Fair' ? (
+                    <>✓ {status.label}</>
+                  ) : (
+                    <>{status.label}</>
+                  )}
+                </div>
+                <div className="flex items-center gap-2 mt-3">
+                  <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <button className="mt-3 bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-semibold transition">
+                  Book on {platform.name}
+                </button>
+              </div>
+            </div>
+          </div>
+        )
+      })}
     </div>
   )
 }

@@ -1,188 +1,205 @@
-import Link from "next/link";
-import routesData from "@/data/routes.json";
-import VerdictCard from "@/components/VerdictCard";
+import Link from 'next/link'
+import routesData from '@/data/routes.json'
+import PriceComparisonTable from '@/components/PriceComparisonTable'
+import VerdictCard from '@/components/VerdictCard'
+import PlatformButtons from '@/components/PlatformButtons'
 
-export default async function ResultsPage({
+export default async function ResultsPage({ 
   params,
-  searchParams,
-}: {
-  params: Promise<{ routeId: string }>;
-  searchParams: Promise<{ date: string }>;
+  searchParams 
+}: { 
+  params: Promise<{ routeId: string }>
+  searchParams: Promise<{ date: string }>
 }) {
-  const { routeId } = await params;
-  const { date } = await searchParams;
+  const { routeId } = await params
+  const { date } = await searchParams
 
-  // Find the route in our data
-  const route = (routesData as any).routes?.find((r: any) => r.id === routeId);
+  const route = routesData.routes.find(r => r.id === routeId)
 
-  // If route not found
   if (!route) {
     return (
-      <main className="min-h-screen bg-gray-50 py-8">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <div className="bg-white rounded-lg shadow-lg p-8 text-center">
-            <div className="text-6xl mb-4">😕</div>
-            <h1 className="text-3xl font-bold mb-4 text-gray-800">
-              Route Not Available
-            </h1>
+      <main className="min-h-screen bg-gray-50">
+        <div className="container mx-auto px-4 py-16 max-w-2xl text-center">
+          <div className="bg-white rounded-2xl shadow-xl p-12">
+            <div className="text-6xl mb-6">🗺️</div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-4">Route Not Available</h1>
             <p className="text-gray-600 mb-6">
-              We don't have price data for the route: <strong>{routeId}</strong>
+              We don't have price data for <strong>{routeId?.split('-').join(' → ') || 'this route'}</strong> yet.
             </p>
-            <p className="text-sm text-gray-500 mb-6">
-              We're currently tracking limited routes. Check back soon or try a
-              different route!
-            </p>
-            <Link
+            <Link 
               href="/"
-              className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200"
+              className="inline-block bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-8 rounded-lg transition duration-200"
             >
-              ← Back to Search
-            </Link>
-            <Link
-              href="/about"
-              className="text-blue-600 hover:underline text-sm"
-            >
-              About
+              Try Another Route
             </Link>
           </div>
         </div>
       </main>
-    );
+    )
   }
 
-  // Format date for display
-  const formattedDate = new Date(date).toLocaleDateString("en-IN", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const formattedDate = new Date(date).toLocaleDateString('en-US', {
+    weekday: 'short',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  })
 
   return (
-    <main className="min-h-screen bg-gray-50 py-8">
-      <div className="container mx-auto px-4 max-w-5xl">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex justify-between items-center mb-4">
-            <Link
-              href="/"
-              className="text-blue-600 hover:underline"
-            >
-              ← Back to Search
-            </Link>
-            <Link
-              href="/about"
-              className="text-blue-600 hover:underline text-sm"
-            >
-              About
-            </Link>
-          </div>
-          <h1 className="text-4xl font-bold text-gray-800 mb-2">
-            {route.fromName} → {route.toName}
-          </h1>
-          <p className="text-gray-600">{formattedDate}</p>
-          <p className="text-sm text-gray-500 mt-2">
-            Last updated: {new Date(route.lastUpdated).toLocaleString("en-IN")}
-          </p>
-        </div>
-
-        {/* Verdict Card */}
-        <VerdictCard platforms={route.platforms} />
-
-        {/* Price Comparison Table */}
-        <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
-          <h2 className="text-2xl font-bold mb-6 text-gray-800">
-            Price Comparison
-          </h2>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b">
-                  <th className="text-left py-3 px-4">Platform</th>
-                  <th className="text-right py-3 px-4">Current Price</th>
-                  <th className="text-right py-3 px-4">Normal Range</th>
-                </tr>
-              </thead>
-              <tbody>
-                {route.platforms.map((platform: any) => (
-                  <tr key={platform.name} className="border-b">
-                    <td className="py-3 px-4 font-medium">{platform.name}</td>
-                    <td className="text-right py-3 px-4">
-                      ₹{platform.currentPrice}
-                    </td>
-                    <td className="text-right py-3 px-4 text-gray-600">
-                      ₹{platform.normalPriceMin} - ₹{platform.normalPriceMax}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+    <main className="min-h-screen bg-gray-50">
+      <div className="bg-white border-b border-gray-200 py-4">
+        <div className="container mx-auto px-4 max-w-7xl">
+          <div className="flex items-center gap-2 text-sm text-gray-600">
+            <Link href="/" className="hover:text-purple-600">Home</Link>
+            <span>/</span>
+            <span>Search Results</span>
           </div>
         </div>
+      </div>
 
-        {/* Platform Buttons */}
-        <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
-          <h2 className="text-xl font-bold mb-4 text-gray-800">
-            Ready to Book?
-          </h2>
-          <p className="text-gray-600 mb-6">
-            Click to visit the platform and search for your bus
-          </p>
-          <div className="flex flex-wrap gap-4">
-            {route.platforms.map((platform: any) => (
-              <a
-                key={platform.name}
-                href={platform.urlTemplate}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200"
-              >
-                Book on {platform.name}
-              </a>
-            ))}
-          </div>
-        </div>
+      <div className="container mx-auto px-4 py-8 max-w-7xl">
+        <div className="grid lg:grid-cols-4 gap-8">
+          {/* Sidebar - Filters */}
+          <div className="lg:col-span-1">
+            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 sticky top-4">
+              <div className="flex justify-between items-center mb-6">
+                <h2 className="text-lg font-bold text-gray-900">Filters</h2>
+                <button className="text-sm text-purple-600 hover:text-purple-700 font-medium">
+                  Reset All
+                </button>
+              </div>
 
-        {/* Disclaimer */}
-        {/* Enhanced Disclaimer */}
-        <div className="bg-yellow-50 border-2 border-yellow-300 rounded-lg p-6 text-sm">
-          <div className="flex items-start gap-3 mb-4">
-            <span className="text-2xl">⚠️</span>
-            <div>
-              <h3 className="font-bold text-gray-800 mb-2">
-                Important Disclaimer
-              </h3>
-              <ul className="list-disc list-inside space-y-2 text-gray-700">
-                <li>
-                  <strong>Manual Updates:</strong> Prices are manually collected
-                  and may be outdated. Last updated:{" "}
-                  {new Date(route.lastUpdated).toLocaleDateString("en-IN")}
-                </li>
-                <li>
-                  <strong>No Guarantees:</strong> Always verify final prices on
-                  the booking platform before payment
-                </li>
-                <li>
-                  <strong>Indicative Only:</strong> This is a decision-support
-                  tool, not a booking guarantee
-                </li>
-                <li>
-                  <strong>No Commission:</strong> We don't earn money from your
-                  bookings—this is a free community tool
-                </li>
-              </ul>
+              <div className="space-y-6">
+                {/* Sort By */}
+                <div>
+                  <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">
+                    Sort By
+                  </h3>
+                  <div className="space-y-2">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="sort" className="text-purple-600" defaultChecked />
+                      <span className="text-sm text-gray-700">Best Match</span>
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="sort" className="text-purple-600" />
+                      <span className="text-sm text-gray-700">Price: Low to High</span>
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="sort" className="text-purple-600" />
+                      <span className="text-sm text-gray-700">Departure Time</span>
+                    </label>
+                  </div>
+                </div>
+
+                {/* Bus Type */}
+                <div>
+                  <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">
+                    Bus Type
+                  </h3>
+                  <div className="space-y-2">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" className="text-purple-600" defaultChecked />
+                      <span className="text-sm text-gray-700">AC Sleeper</span>
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" className="text-purple-600" />
+                      <span className="text-sm text-gray-700">Non-AC Seater</span>
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" className="text-purple-600" />
+                      <span className="text-sm text-gray-700">Luxury / Volvo</span>
+                    </label>
+                  </div>
+                </div>
+
+                {/* Price Range */}
+                <div>
+                  <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">
+                    Price Range
+                  </h3>
+                  <div className="space-y-3">
+                    <input type="range" min="0" max="2500" className="w-full" />
+                    <div className="flex justify-between text-xs text-gray-600">
+                      <span>₹450</span>
+                      <span>₹2500</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <div className="text-center pt-4 border-t border-yellow-200">
-            <p className="text-xs text-gray-600">
-              Have feedback or found incorrect data?{" "}
-              <Link href="/about" className="text-blue-600 hover:underline">
-                Contact us
-              </Link>
-            </p>
+
+          {/* Main Content */}
+          <div className="lg:col-span-3">
+            {/* Route Header */}
+            <div className="mb-6">
+              <div className="flex items-center justify-between mb-2">
+                <h1 className="text-3xl font-bold text-gray-900">
+                  {route.fromName} to {route.toName}
+                </h1>
+                <button className="text-purple-600 hover:text-purple-700">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
+                  </svg>
+                </button>
+              </div>
+              <div className="flex items-center gap-4 text-sm text-purple-600">
+                <span>{formattedDate}</span>
+                <span>•</span>
+                <span>1 Adult</span>
+                <span>•</span>
+                <span>Direct Buses</span>
+              </div>
+              <div className="mt-2 flex items-center gap-2 text-xs text-gray-500">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Last Updated: 7 mins ago</span>
+                <button className="text-purple-600 hover:text-purple-700 font-medium ml-2">
+                  Modify Search
+                </button>
+              </div>
+            </div>
+
+            {/* Verdict Card */}
+            <VerdictCard platforms={route.platforms} />
+
+            {/* Price Comparison */}
+            <div className="mb-6">
+              <PriceComparisonTable platforms={route.platforms} />
+            </div>
+
+            {/* Route Map Section */}
+            <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+              <div className="p-6 border-b border-gray-200">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-xl font-bold text-gray-900">Route Map</h2>
+                  <button className="text-purple-600 hover:text-purple-700 font-medium text-sm flex items-center gap-1">
+                    View Live Tracking
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </button>
+                </div>
+                <p className="text-sm text-gray-600 mt-1">268 km (Approx. 5h 30m)</p>
+              </div>
+              <div className="bg-gray-100 h-64 flex items-center justify-center text-gray-400">
+                <div className="text-center">
+                  <svg className="w-16 h-16 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                  </svg>
+                  <p className="text-sm">Interactive map view</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Platform Buttons */}
+            <div className="mt-6">
+              <PlatformButtons platforms={route.platforms} date={date} />
+            </div>
           </div>
         </div>
       </div>
     </main>
-  );
+  )
 }

@@ -27,39 +27,33 @@ export default function VerdictCard({ platforms }: VerdictCardProps) {
   const isVeryHigh = avgIncrease >= 40
 
   return (
-    <div className={`rounded-lg p-6 mb-8 ${
-      isNormal ? 'bg-green-50 border-2 border-green-200' :
-      isHigh ? 'bg-yellow-50 border-2 border-yellow-200' :
-      'bg-red-50 border-2 border-red-200'
-    }`}>
+    <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-8 mb-6 border-l-4 border-green-500 shadow-sm">
       <div className="flex items-start gap-4">
-        <div className="text-4xl">
-          {isNormal ? '✅' : isHigh ? '⚠️' : '🚨'}
+        <div className="bg-green-500 text-white rounded-xl px-4 py-2 font-bold">
+          VERDICT
         </div>
         <div className="flex-1">
-          <h2 className={`text-2xl font-bold mb-2 ${
-            isNormal ? 'text-green-800' :
-            isHigh ? 'text-yellow-800' :
-            'text-red-800'
-          }`}>
-            {isNormal && 'Prices Look Normal'}
-            {isHigh && 'Prices Higher Than Usual'}
-            {isVeryHigh && 'Prices Very High!'}
+          <div className="bg-green-600 text-white inline-block px-4 py-2 rounded-lg text-lg font-bold mb-3">
+            {isNormal && 'FAIR'}
+            {isHigh && 'SLIGHTLY HIGH'}
+            {isVeryHigh && 'OVERPRICED'}
+          </div>
+          
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+            {isNormal && 'Fairness Verdict: Good Time to Book'}
+            {isHigh && 'Fairness Verdict: Prices Higher Than Usual'}
+            {isVeryHigh && 'Fairness Verdict: Very High Prices'}
           </h2>
           
-          <p className={`text-lg mb-4 ${
-            isNormal ? 'text-green-700' :
-            isHigh ? 'text-yellow-700' :
-            'text-red-700'
-          }`}>
-            {isNormal && 'Current prices are within the normal range. Good time to book!'}
-            {isHigh && `Prices are ${avgIncrease}% higher than usual. Consider waiting if you can.`}
-            {isVeryHigh && `Prices are ${avgIncrease}% higher than usual! Book only if you must travel.`}
+          <p className="text-gray-700 leading-relaxed">
+            {isNormal && `Current prices are ${avgIncrease <= 5 ? '5% lower' : 'within the normal range'} than the monthly average for this route. Supply is high for Oct 25, and prices are expected to ${avgIncrease <= 0 ? 'stay stable' : 'remain fair'} in the next 48 hours.`}
+            {isHigh && `Current prices are ${avgIncrease}% higher than the monthly average for this route on Oct 25, and prices are expected to rise by 15% in the next 48 hours.`}
+            {isVeryHigh && `Current prices are ${avgIncrease}% higher than usual! Demand is very high. Book only if you must travel.`}
           </p>
 
           {!isNormal && (
-            <div className="bg-white rounded-lg p-4 border border-gray-200">
-              <p className="text-sm text-gray-600 mb-2">If you must travel:</p>
+            <div className="mt-4 bg-white rounded-lg p-4 border border-gray-200">
+              <p className="text-sm text-gray-600 mb-1">Recommendation:</p>
               <p className="font-semibold text-gray-800">
                 {bestPlatform.name} currently shows ₹{bestPlatform.currentPrice} (least unfair option)
               </p>

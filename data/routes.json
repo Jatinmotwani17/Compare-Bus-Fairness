@@ -27,7 +27,7 @@
           "currentPrice": 820,
           "normalPriceMin": 620,
           "normalPriceMax": 770,
-          "urlTemplate": "https://www.intrcitysmart.com"
+          "urlTemplate": "https://www.intrcity.com/bus-tickets/bangalore-to-hyderabad"
         }
       ]
     },
@@ -58,7 +58,7 @@
           "currentPrice": 680,
           "normalPriceMin": 470,
           "normalPriceMax": 610,
-          "urlTemplate": "https://www.intrcitysmart.com"
+          "urlTemplate": "https://www.intrcity.com/bus-tickets/bangalore-to-chennai"
         }
       ]
     },
@@ -89,7 +89,7 @@
           "currentPrice": 390,
           "normalPriceMin": 260,
           "normalPriceMax": 340,
-          "urlTemplate": "https://www.intrcitysmart.com"
+          "urlTemplate": "https://www.intrcity.com/bus-tickets/bangalore-to-mysore"
         }
       ]
     },
@@ -120,7 +120,7 @@
           "currentPrice": 520,
           "normalPriceMin": 360,
           "normalPriceMax": 460,
-          "urlTemplate": "https://www.intrcitysmart.com"
+          "urlTemplate": "https://www.intrcity.com/bus-tickets/mumbai-to-pune"
         }
       ]
     },
@@ -151,7 +151,7 @@
           "currentPrice": 680,
           "normalPriceMin": 470,
           "normalPriceMax": 610,
-          "urlTemplate": "https://www.intrcitysmart.com"
+          "urlTemplate": "https://www.intrcity.com/bus-tickets/delhi-to-jaipur"
         }
       ]
     }
